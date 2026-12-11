@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const asyncHandler = require('../utils/asycHandler');
+const asyncHandler = require('../utils/asyncHandler');
 
 // Yeh function token check karega
 exports.protect = asyncHandler(async (req, res, next) => {
