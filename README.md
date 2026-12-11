@@ -95,7 +95,7 @@ blog-backend/
    ```env
    PORT=5000
    MONGO_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/blogDB?retryWrites=true&w=majority
-   JWT_SECRET=<your_jwt_token>
+   JWT_SECRET=change-this-to-a-long-random-secret
    ```
    > **Replace** `<username>`, `<password>`, and `cluster0.xxxxx` with your actual MongoDB Atlas credentials. Never commit the real `.env` — it is git-ignored.
 
@@ -125,7 +125,7 @@ blog-backend/
 | Method | Endpoint | Description | Auth Required | Request Body | Success Status | Error Status |
 |--------|----------|-------------|---------------|--------------|----------------|--------------|
 | **GET** | `/api/posts` | Get all posts | ❌ No | None | `200 OK` | `500` |
-| **GET** | `/api/posts/:id` | Get a single post by ID | ❌ No | None | `400`, `404`, `500` |
+| **GET** | `/api/posts/:id` | Get a single post by ID | ❌ No | None | `200 OK` | `400`, `404`, `500` |
 | **POST** | `/api/posts` | Create a new post | ✅ Yes (Bearer Token) | `{ "title": "...", "content": "..." }` | `201 Created` | `400`, `401`, `500` |
 | **PUT** | `/api/posts/:id` | Update a post (owner only) | ✅ Yes (Bearer Token) | `{ "title": "...", "content": "..." }` | `200 OK` | `400`, `401`, `403`, `404`, `500` |
 | **DELETE** | `/api/posts/:id` | Delete a post (owner only) | ✅ Yes (Bearer Token) | None | `200 OK` | `401`, `403`, `404`, `500` |
