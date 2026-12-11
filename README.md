@@ -53,7 +53,7 @@ blog-backend/
 ├── middleware/
 │   └── authMiddleware.js    # JWT verification middleware
 ├── utils/
-│   └── asycHandler.js      # Wrapper to catch async errors
+│   └── asyncHandler.js     # Wrapper to catch async errors
 ├── tests/
 │   ├── auth.test.js        # Login/register tests (no database needed)
 │   └── models.test.js      # Mongoose validation tests
@@ -95,7 +95,7 @@ blog-backend/
    ```env
    PORT=5000
    MONGO_URI=mongodb+srv://<username>:<password>@cluster0.xxxxx.mongodb.net/blogDB?retryWrites=true&w=majority
-   JWT_SECRET=change-this-to-a-long-random-secret
+   JWT_SECRET=<your_jwt_token>
    ```
    > **Replace** `<username>`, `<password>`, and `cluster0.xxxxx` with your actual MongoDB Atlas credentials. Never commit the real `.env` — it is git-ignored.
 
@@ -125,7 +125,7 @@ blog-backend/
 | Method | Endpoint | Description | Auth Required | Request Body | Success Status | Error Status |
 |--------|----------|-------------|---------------|--------------|----------------|--------------|
 | **GET** | `/api/posts` | Get all posts | ❌ No | None | `200 OK` | `500` |
-| **GET** | `/api/posts/:id` | Get a single post by ID | ❌ No | None | `200 OK` | `400`, `404`, `500` |
+| **GET** | `/api/posts/:id` | Get a single post by ID | ❌ No | None | `400`, `404`, `500` |
 | **POST** | `/api/posts` | Create a new post | ✅ Yes (Bearer Token) | `{ "title": "...", "content": "..." }` | `201 Created` | `400`, `401`, `500` |
 | **PUT** | `/api/posts/:id` | Update a post (owner only) | ✅ Yes (Bearer Token) | `{ "title": "...", "content": "..." }` | `200 OK` | `400`, `401`, `403`, `404`, `500` |
 | **DELETE** | `/api/posts/:id` | Delete a post (owner only) | ✅ Yes (Bearer Token) | None | `200 OK` | `401`, `403`, `404`, `500` |
@@ -159,7 +159,7 @@ Authorization: Bearer <your_jwt_token>
 ```json
 {
   "success": true,
-  "message": "User is register succesfully",
+  "message": "User is register succefully",
   "data": {
     "id": "6a7acb8e6bcfb971782c02d3",
     "username": "awais_blogger",
@@ -202,7 +202,7 @@ Authorization: Bearer <your_jwt_token>
 
 **Headers:**
 ```
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVk9j...
+Authorization: Bearer <your_jwt_token>
 ```
 
 **Request Body (JSON):**
@@ -348,6 +348,7 @@ npm test
 
 ## 📝 Changelog
 
+- **2026-12-11 — Filename typo fixed:** renamed `utils/asycHandler.js` → `utils/asyncHandler.js` and updated the three `require`s that pointed at it (`controllers/authController.js`, `controllers/postController.js`, `middleware/authMiddleware.js`) plus the README structure tree. No behaviour change — the wrapper itself is untouched, and the existing 15-test suite (`npm test`) loads the controllers through the new path, so a wrong path would fail at load.
 - **2026-11-21 — Auth + data fixes:** fixed a login bypass — `bcrypt.compare` ran but its result was never checked (`if (!password)` instead of `if (!isPasswordCorrect)`), so any password worked for an existing email. Fixed the `require('../models/User')` case mismatch (file is `user.js`), which crashed the app on Linux. Fixed the Post schema typo `timestamp: true` → `timestamps: true`, so `createdAt`/`updatedAt` are now set and sorting by `createdAt` works. Fixed `package.json` `main` (`index.js` → `server.js`), added `.env.example` and a `node:test` suite (`tests/`, 15 tests, `npm test`), and corrected the README (utils filename, Postman collection file does not exist).
 
 ---
@@ -409,5 +410,3 @@ No Postman collection file is in the repo yet — the screenshots above show the
 - ✅ **Protected Routes:** POST, PUT, DELETE with ownership checks.
 - ✅ **Error Handling:** 401, 403, 404, 400 handled properly.
 - ✅ **Documentation:** Complete README and Postman collection provided.
-```
-
