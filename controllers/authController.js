@@ -1,7 +1,7 @@
 const User = require('../models/user');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const asyncHandler = require('../utils/asycHandler');
+const asyncHandler = require('../utils/asyncHandler');
 
 
 // making the register for new user

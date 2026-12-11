@@ -1,5 +1,5 @@
 const Post = require('../models/Post');
-const asyncHandler = require('../utils/asycHandler');
+const asyncHandler = require('../utils/asyncHandler');
 
 // ===== PUBLIC ROUTES =====
 exports.getAllPosts = asyncHandler(async (req, res) => {
